@@ -1,4 +1,5 @@
 import React, { useContext, useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { FaUser } from 'react-icons/fa';
 import { PiCoinsFill } from 'react-icons/pi';
 import { IoChevronDown, IoLogOutOutline, IoPersonOutline } from 'react-icons/io5';
@@ -13,7 +14,7 @@ const Navbar = () => {
     const navigate = useNavigate();
 
     const { UserData, setUserData } = useContext(UserDataContext);
-  
+
 
     const [profileOpen, setProfileOpen] = useState(false);
     const [showLogoutModal, setShowLogoutModal] = useState(false);
@@ -38,11 +39,11 @@ const Navbar = () => {
         };
     }, []);
 
-  
-               
+
+
     return (
         <>
-            
+
             <nav className="bg-[#0b0a1a] shadow-lg shadow-purple-900/40  fixed top-0 z-50 left-0 right-0 w-full h-18 flex items-center justify-between px-4 md:px-6 lg:px-8 ">
 
                 {/* Logo */}
@@ -56,8 +57,8 @@ const Navbar = () => {
                     </div>
                 </div>
 
-                
-                {UserData && (
+
+                {UserData ? (
                     <div
                         ref={profileRef}
                         className="relative"
@@ -66,11 +67,10 @@ const Navbar = () => {
                         <button
                             type="button"
                             onClick={() => setProfileOpen((prev) => !prev)}
-                            className={`flex items-center gap-2 p-1.5 rounded-full transition-all cursor-pointer ${
-                                profileOpen
-                                    ? 'bg-purple-500/20 ring-1 ring-purple-500/50'
-                                    : 'hover:bg-purple-500/10'
-                            }`}
+                            className={`flex items-center gap-2 p-1.5 rounded-full transition-all cursor-pointer ${profileOpen
+                                ? 'bg-purple-500/20 ring-1 ring-purple-500/50'
+                                : 'hover:bg-purple-500/10'
+                                }`}
                             aria-label="Open profile menu"
                         >
                             {/* Profile circle */}
@@ -78,7 +78,7 @@ const Navbar = () => {
                                 <FaUser className='text-white' />
                             </div>
 
-                            
+
                         </button>
 
                         {/* ================= DROPDOWN ================= */}
@@ -159,22 +159,6 @@ const Navbar = () => {
                                 {/* Menu Items */}
                                 <div className="p-1.5">
 
-                                    {/* Profile */}
-                                    {/* <button
-                                        type="button"
-                                        onClick={() => {
-                                            setProfileOpen(false);
-                                            navigate('/profile');
-                                        }}
-                                        className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-slate-300 hover:text-white hover:bg-purple-500/10 transition-colors cursor-pointer"
-                                    >
-                                        <IoPersonOutline className="w-4 h-4 text-purple-400" />
-
-                                        <span>
-                                            Profile
-                                        </span>
-                                    </button> */}
-
                                     {/* Logout */}
                                     <button
                                         type="button"
@@ -195,10 +179,18 @@ const Navbar = () => {
                             </div>
                         )}
                     </div>
-                )}
+                ) : (
+                    <Link
+                        to="/login"
+                        className="bg-purple-600 hover:bg-purple-700 text-white font-semibold px-5 py-2 rounded-lg transition-colors"
+                    >
+                        Login
+                    </Link>
+                )
+                }
             </nav>
 
-            {showLogoutModal && <LogoutModal setShowLogoutModal={setShowLogoutModal}/>}
+            {showLogoutModal && <LogoutModal setShowLogoutModal={setShowLogoutModal} />}
         </>
     );
 };

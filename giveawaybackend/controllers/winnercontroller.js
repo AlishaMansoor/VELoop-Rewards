@@ -15,7 +15,7 @@ function maskUserIdentifier(user) {
 
 export const getWinnersForGiveaway = async (req, res)=> {
   try {
-    const winners = await GiveawayWinner.find({}).sort({selectedAt: -1}).limit(10).populate('prizeId', 'name image').populate('userId', 'name').populate('giveawayId', 'title description');
+    const winners = await GiveawayWinner.find({}).sort({selectedAt: -1}).limit(12).populate('prizeId', 'name image').populate('userId', 'name').populate('giveawayId', 'title description');
     // console.log('Fetched populated winners for featuring in giveaway.jsx:', winners);
     
     return res.status(200).json({ success: true, winners });
