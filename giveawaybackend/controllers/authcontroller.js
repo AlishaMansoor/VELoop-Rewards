@@ -16,7 +16,7 @@ function toSafeUser(user) {
 }
 
 
-export const signup = async (req, res)=> {
+export const signup = async (req, res) => {
   console.log("signup route hit!")
   try {
     const { name, email, password } = req.body;
@@ -56,11 +56,11 @@ export const signup = async (req, res)=> {
 
     const token = generateToken(user._id);
     res.cookie('token', token, {
-  httpOnly: true,
-  secure: process.env.NODE_ENV === 'production',
-  sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
-  maxAge: 7 * 24 * 60 * 60 * 1000 // 7 days
-});
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
+      maxAge: 7 * 24 * 60 * 60 * 1000 // 7 days
+    });
     console.log("User signed up successfully!")
     return res.status(201).json({ success: true, token, user: toSafeUser(user) });
 
@@ -72,7 +72,7 @@ export const signup = async (req, res)=> {
 
 
 
-export const login = async (req, res)=> {
+export const login = async (req, res) => {
   try {
     const { email, password } = req.body;
 
@@ -113,11 +113,11 @@ export const login = async (req, res)=> {
     }
     const token = generateToken(user._id);
     res.cookie('token', token, {
-  httpOnly: true,
-  secure: process.env.NODE_ENV === 'production',
-  sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
-  maxAge: 7 * 24 * 60 * 60 * 1000 // 7 days
-});
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
+      maxAge: 7 * 24 * 60 * 60 * 1000 // 7 days
+    });
     return res.status(200).json({ success: true, token, user: toSafeUser(user) });
   } catch (err) {
     console.error('login error:', err);
@@ -151,7 +151,7 @@ export const logout = async (req, res) => {
 
 
 
-export const getMe = async (req, res)=> {
+export const getMe = async (req, res) => {
   try {
     const user = await User.findById(req.user.id);
     if (!user) {
