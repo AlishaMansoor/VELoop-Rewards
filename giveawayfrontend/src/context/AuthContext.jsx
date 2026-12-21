@@ -4,7 +4,7 @@ import React from 'react'
 export const AuthDataContext = React.createContext();
 
 const AuthContext = ({ children }) => {
-const serverUrl = 'http://localhost:8080'
+const serverUrl = import.meta.env.VITE_SERVER_URL;
 
     return (
         <AuthDataContext.Provider value={{ serverUrl }}>
