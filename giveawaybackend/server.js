@@ -45,6 +45,10 @@ app.use(cors(corsOptions));
 app.use(express.json());
 app.use(cookieParser());
 
+app.get('/', (req, res) => {
+  res.status(200).send('VEloop Rewards API is running');
+});
+
 app.use('/api/giveaway', giveawayrouter)
 app.use('/api/auth', authrouter);
 app.use('/api/participation', participationrouter);
