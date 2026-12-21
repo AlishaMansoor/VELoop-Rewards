@@ -61,7 +61,7 @@ export const signup = async (req, res) => {
       sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
       maxAge: 7 * 24 * 60 * 60 * 1000 // 7 days
     });
-    console.log("User signed up successfully!")
+
     return res.status(201).json({ success: true, token, user: toSafeUser(user) });
 
   } catch (err) {
