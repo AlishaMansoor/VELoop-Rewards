@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react'
 import axios from 'axios'
 
 import Navbar from '../layout/Navbar.jsx'
+import Footer from '../layout/Footer.jsx'
 import WinnerCarousel from '../components/WinnerCarousel.jsx'
 import { AuthDataContext } from '../context/AuthContext.jsx'
 import { UserDataContext } from '../context/UserContext.jsx'
@@ -59,7 +60,7 @@ const GiveAway = () => {
 
     return (
         <>
-            <Navbar />
+
 
             <div className="bg-[#0b0a1a] px-2 min-h-screen mt-18 w-full  flex flex-col items-start justify-start md:justify-center md:items-center">
                 {addGiveawayModal && <AddGiveawayModal
@@ -209,6 +210,8 @@ const GiveAway = () => {
 
 
             </div>
+
+            
         </>
     )
 }

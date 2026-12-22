@@ -1,4 +1,5 @@
 import Navbar from '../layout/Navbar.jsx';
+import Footer from '../layout/Footer.jsx'
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import axios from 'axios';
@@ -322,7 +323,7 @@ const winnersByPrize = useMemo(() => {
     return (
       <>
         <Navbar />
-        <div className="bg-[#0b0a1a] min-h-screen flex flex-col items-center justify-center gap-3">
+        <div className="bg-[#0b0a1a] mb-6 min-h-screen flex flex-col items-center justify-center gap-3">
           <p className="text-slate-400 text-sm">{pageError || 'Giveaway not found.'}</p>
           <button
             onClick={() => navigate('/giveaway')}
@@ -332,6 +333,7 @@ const winnersByPrize = useMemo(() => {
             Back to Giveaways
           </button>
         </div>
+         <Footer />
       </>
     );
   }
@@ -365,7 +367,7 @@ const winnersByPrize = useMemo(() => {
 
   return (
     <>
-      <Navbar />
+  
       <div className="bg-[#0b0a1a] px-2 min-h-screen mt-18 w-full flex flex-col items-start justify-start md:justify-center md:items-center pb-8">
         <div className="lg:max-w-7xl md:max-w-6xl w-full flex flex-col gap-3 py-4">
           {/* Back link */}
@@ -786,6 +788,7 @@ const winnersByPrize = useMemo(() => {
           )}
         </div>
       </div>
+
     </>
   );
 };
