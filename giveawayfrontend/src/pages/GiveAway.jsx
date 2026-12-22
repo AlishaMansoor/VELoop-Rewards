@@ -80,11 +80,11 @@ const GiveAway = () => {
                                 </span>
                             </div>
                             <h2 className="text-purple-100 mt-2 font-bold text-3xl md:text-3xl lg:text-4xl text-start md:text-center">GIVEAWAY <span className="text-purple-900">Section</span></h2>
-                            <p className="text-purple-100 text-sm mt-2 font-medium text-start md:text-center pl-4 pr-2 md:p-0"> Join exciting giveaways, complete simple tasks and win amazing rewards from VELoop Rewards. </p>
-                            <div className="text-purple-900 mt-3 font-medium text-xs md:text-sm text-start md:text-center">
+                            <p className="text-purple-100 text-sm md:text-medium mt-2 font-medium text-start md:text-center pl-4 pr-2 md:p-0"> Join exciting giveaways, complete simple tasks and win amazing rewards from VELoop Rewards. </p>
+                            <div className="text-purple-900 mt-3 font-medium text-xs md:text-medium text-start md:text-center">
 
-                                < VscSparkleFilled className="inline w-4 h-4 md:w-5 md:h-5 lg:w-6 lg:h-6 md:text-center text-start" />
-                                <span className="inline" >&nbsp;More participation, more chances to win!&nbsp;</span>
+                                < VscSparkleFilled className="inline text-medium w-4 h-4 md:w-5 md:h-5 lg:w-6 lg:h-6 md:text-center text-start" />
+                                <span className="inline " >&nbsp;More participation, more chances to win!&nbsp;</span>
                                 < VscSparkleFilled className="inline w-4 h-4 md:w-5 md:h-5 lg:w-6 lg:h-6 text-center" />
 
                             </div>

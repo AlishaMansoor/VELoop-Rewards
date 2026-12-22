@@ -37,11 +37,11 @@ function Footer() {
                     {/* Quick Links */}
                     <div className="flex flex-col gap-5">
 
-                        <h3 className="text-lg font-bold text-white">
+                        <h3 className="text-medium md:text-lg font-bold text-white">
                             Quick Links
                         </h3>
 
-                        <div className="flex flex-col gap-4 text-sm text-slate-400">
+                        <div className="flex flex-col gap-3 md:gap-4 text-sm text-slate-400">
                             <a href="/" className="hover:text-purple-300 transition-colors">
                                 Home
                             </a>
@@ -65,11 +65,11 @@ function Footer() {
                     {/* Information */}
                     <div className="flex flex-col gap-5">
 
-                        <h3 className="text-lg font-bold text-white">
+                        <h3 className="text-medium md:text-lg font-bold text-white">
                             Information
                         </h3>
 
-                        <div className="flex flex-col gap-4 text-sm text-slate-400">
+                        <div className="flex flex-col gap-3 md:gap-4 text-sm text-slate-400">
                             <a href="#" className="hover:text-purple-300 transition-colors">
                                 Terms & Conditions
                             </a>
@@ -93,7 +93,7 @@ function Footer() {
                     {/* Contact / Social Section */}
                     <div className="flex flex-col gap-5">
 
-                        <h3 className="text-lg font-bold text-white">
+                        <h3 className="text-medium md:text-lg font-bold text-white">
                             Stay Connected
                         </h3>
 
