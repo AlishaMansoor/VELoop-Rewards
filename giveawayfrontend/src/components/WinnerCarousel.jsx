@@ -29,7 +29,7 @@ function WinnerCarousel({ recentWinners = [], loadingWinners }) {
       setDisplayWinnerIndex((prevIndex) =>
         (prevIndex + 1) % recentWinners.length
       );
-    }, 3000);
+    }, 2000);
 
     return () => clearInterval(intervalId);
   }, [hovering, recentWinners.length]);
